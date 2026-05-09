@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>USTHB Study Group — Geometry, Topology & Relativity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Sans+3:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue:    #1A3A9C;
+      --blue2:   #2B52CC;
+      --blue3:   #4A72E8;
+      --pale:    #EEF2FB;
+      --white:   #FFFFFF;
+      --ink:     #0A1A5C;
+      --muted:   #7A8AAC;
+      --border:  #C8D4F0;
+      --sans:    'Source Sans 3', sans-serif;
+      --serif:   'Playfair Display', serif;
+      --mono:    'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--pale);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 1rem;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── GEOMETRIC BACKGROUND ── */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -20%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(26,58,156,0.06) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--blue);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 3px solid var(--blue3);
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.85rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .header-logo {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo-badge {
+      width: 42px;
+      height: 42px;
+      background: var(--white);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .logo-badge img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-text .uni {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+    }
+
+    .logo-text .group {
+      font-family: var(--serif);
+      font-size: 1rem;
+      color: var(--white);
+      font-style: italic;
+    }
+
+    nav {
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav a {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: rgba(255,255,255,0.65);
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--white); }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--blue);
+      color: var(--white);
+      padding: 5rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Sail-like geometric shapes inspired by USTHB logo */
+    .hero-geo {
+      position: absolute;
+      top: 0; right: 0;
+      width: 50%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.08;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 4rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--blue3);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      font-weight: 900;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: #8AABFF;
+    }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.85;
+      max-width: 520px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 2rem;
+    }
+
+    .hero-tag {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.9rem;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.6);
+      border-radius: 2px;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 2rem;
+      border-radius: 4px;
+    }
+
+    .hero-card .card-label {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--blue3);
+      margin-bottom: 1rem;
+    }
+
+    .instructor-list { list-style: none; }
+
+    .instructor-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .instructor-item:last-child { border-bottom: none; }
+
+    .inst-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--blue2);
+      border: 1.5px solid var(--blue3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 0.95rem;
+      color: var(--white);
+      flex-shrink: 0;
+      font-weight: 700;
+    }
+
+    .inst-info { flex: 1; }
+
+    .inst-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .inst-role {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.45);
+      text-transform: uppercase;
+    }
+
+    .inst-track {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      color: var(--blue3);
+      letter-spacing: 0.08em;
+    }
+
+    /* ── SECTIONS ── */
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+
+    .sec-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .sec-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .sec-title {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      color: var(--ink);
+      font-weight: 700;
+      flex: 1;
+    }
+
+    .sec-divider {
+      height: 2px;
+      background: linear-gradient(90deg, var(--blue) 0%, var(--blue3) 50%, transparent 100%);
+      margin-bottom: 2.5rem;
+    }
+
+    /* ── BASICS WINDOWS ── */
+    .basics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .basics-window {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .basics-window:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(26,58,156,0.12);
+    }
+
+    .window-bar {
+      background: var(--blue);
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .window-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.25);
+      display: block;
+    }
+
+    .window-title {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.8);
+      flex: 1;
+    }
+
+    .window-img {
+      width: 100%;
+      height: 180px;
+      background: var(--pale);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .window-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .window-img-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      height: 100%;
+    }
+
+    .img-icon {
+      width: 40px;
+      height: 40px;
+      opacity: 0.25;
+    }
+
+    .img-label {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .window-body {
+      padding: 1.5rem;
+    }
+
+    .window-body h3 {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+
+    .window-body p {
+      font-size: 0.95rem;
+      color: #445;
+      font-weight: 300;
+      line-height: 1.75;
+    }
+
+    .window-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .window-meta .who {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .window-badge {
+      font-family: var(--mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      background: var(--pale);
+      color: var(--blue);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+    }
+
+    /* ── TRACK SECTION ── */
+    .tracks-bg {
+      background: var(--blue);
+      padding: 4rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tracks-bg::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image: repeating-linear-gradient(
+        45deg,
+        rgba(255,255,255,0.015) 0px,
+        rgba(255,255,255,0.015) 1px,
+        transparent 1px,
+        transparent 40px
+      );
+    }
+
+    .tracks-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tracks-header {
+      margin-bottom: 2.5rem;
+    }
+
+    .tracks-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--blue3);
+      margin-bottom: 0.5rem;
+    }
+
+    .tracks-title {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    .tracks-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .track-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 6px;
+      overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .track-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255,255,255,0.3);
+    }
+
+    .track-img {
+      width: 100%;
+      height: 220px;
+      background: rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .track-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .track-img-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      width: 100%;
+      height: 100%;
+    }
+
+    .track-img-placeholder .track-symbol {
+      font-family: var(--serif);
+      font-size: 3.5rem;
+      color: rgba(255,255,255,0.12);
+      font-style: italic;
+      line-height: 1;
+    }
+
+    .track-img-placeholder .img-label {
+      color: rgba(255,255,255,0.3);
+    }
+
+    .track-body {
+      padding: 2rem;
+    }
+
+    .track-number {
+      font-family: var(--serif);
+      font-size: 4rem;
+      color: rgba(255,255,255,0.06);
+      line-height: 1;
+      margin-bottom: -1rem;
+      font-weight: 900;
+    }
+
+    .track-label {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--blue3);
+      margin-bottom: 0.5rem;
+    }
+
+    .track-title {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      color: var(--white);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      line-height: 1.25;
+    }
+
+    .track-desc {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.55);
+      font-weight: 300;
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .track-instructors {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .track-inst {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .track-inst .ti-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--blue3);
+      flex-shrink: 0;
+    }
+
+    .track-inst .ti-name {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,0.4);
+      padding: 2rem;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    footer span { color: var(--blue3); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 800px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-card { display: none; }
+      .basics-grid, .tracks-grid { grid-template-columns: 1fr; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="header-logo">
+      <div class="logo-badge">
+        <!-- Replace with: <img src="usthb-logo.png" alt="USTHB"> -->
+        <svg viewBox="0 0 40 40" width="36" height="36">
+          <rect width="40" height="40" fill="#1A3A9C" rx="4"/>
+          <text x="20" y="27" text-anchor="middle" font-size="10" font-weight="700" fill="white" font-family="sans-serif">USTHB</text>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="uni">USTHB · Algiers</span>
+        <span class="group">Mathematics & Physics Study Group</span>
+      </div>
+    </div>
+    <nav>
+      <a href="#welcome">Welcome</a>
+      <a href="#basics">Basics</a>
+      <a href="#tracks">Tracks</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="welcome">
+  <svg class="hero-geo" viewBox="0 0 500 400" preserveAspectRatio="xMaxYMid meet">
+    <polygon points="500,0 300,0 500,200" fill="white"/>
+    <polygon points="500,150 250,0 500,0" fill="white" opacity="0.5"/>
+    <polygon points="500,400 350,150 500,250" fill="white" opacity="0.3"/>
+    <polygon points="500,300 400,100 500,150" fill="white" opacity="0.4"/>
+  </svg>
+
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">USTHB · Study Group · 2025–2026</div>
+      <h1>Mathematics &amp;<br><em>Theoretical Physics</em><br>Study Group</h1>
+      <p class="hero-desc">
+        A collaborative learning initiative bringing together master's students at USTHB
+        to explore the mathematical foundations of modern theoretical physics —
+        from the geometry of curved spacetime to the algebraic structures of quantum field theory.
+        All sessions are open to motivated students regardless of background.
+      </p>
+      <div class="hero-tags">
+        <span class="hero-tag">Geometry & Topology</span>
+        <span class="hero-tag">General Relativity</span>
+        <span class="hero-tag">Mathematical Physics</span>
+        <span class="hero-tag">Graduate Level</span>
+        <span class="hero-tag">USTHB</span>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="card-label">Instructors</div>
+      <ul class="instructor-list">
+        <li class="instructor-item">
+          <div class="inst-avatar">P1</div>
+          <div class="inst-info">
+            <div class="inst-name">Instructor 1</div>
+            <div class="inst-role">Lecturer</div>
+            <div class="inst-track">Geometry & Topology</div>
+          </div>
+        </li>
+        <li class="instructor-item">
+          <div class="inst-avatar">P2</div>
+          <div class="inst-info">
+            <div class="inst-name">Instructor 2</div>
+            <div class="inst-role">Lecturer</div>
+            <div class="inst-track">General Relativity</div>
+          </div>
+        </li>
+        <li class="instructor-item">
+          <div class="inst-avatar">P3</div>
+          <div class="inst-info">
+            <div class="inst-name">Instructor 3</div>
+            <div class="inst-role">Lecturer</div>
+            <div class="inst-track">Geometry & Topology</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEW OF THE BASICS -->
+<div id="basics">
+  <div class="section">
+    <div class="sec-header">
+      <div>
+        <div class="sec-eyebrow">Prerequisites</div>
+        <div class="sec-title">Review of the Basics</div>
+      </div>
+    </div>
+    <div class="sec-divider"></div>
+    <div class="basics-grid">
+
+      <!-- Window 1 -->
+      <div class="basics-window">
+        <div class="window-bar">
+          <div class="window-dots"><span></span><span></span><span></span></div>
+          <div class="window-title">Review I</div>
+        </div>
+        <div class="window-img">
+          <!-- Replace with: <img src="basics1.jpg" alt="Review I"> -->
+          <div class="window-img-placeholder">
+            <svg class="img-icon" viewBox="0 0 40 40" fill="none">
+              <rect x="4" y="6" width="32" height="28" rx="2" stroke="#1A3A9C" stroke-width="1.5"/>
+              <line x1="10" y1="14" x2="30" y2="14" stroke="#1A3A9C" stroke-width="1"/>
+              <line x1="10" y1="20" x2="30" y2="20" stroke="#1A3A9C" stroke-width="1"/>
+              <line x1="10" y1="26" x2="22" y2="26" stroke="#1A3A9C" stroke-width="1"/>
+            </svg>
+            <div class="img-label">Add Cover Image</div>
+          </div>
+        </div>
+        <div class="window-body">
+          <h3>Mathematical Foundations</h3>
+          <p>A review of linear algebra, real analysis, and classical mechanics — the essential toolkit before diving into differential geometry and curved spacetime.</p>
+          <div class="window-meta">
+            <span class="who">All Instructors</span>
+            <span class="window-badge">Prerequisite</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Window 2 -->
+      <div class="basics-window">
+        <div class="window-bar">
+          <div class="window-dots"><span></span><span></span><span></span></div>
+          <div class="window-title">Review II</div>
+        </div>
+        <div class="window-img">
+          <!-- Replace with: <img src="basics2.jpg" alt="Review II"> -->
+          <div class="window-img-placeholder">
+            <svg class="img-icon" viewBox="0 0 40 40" fill="none">
+              <rect x="4" y="6" width="32" height="28" rx="2" stroke="#1A3A9C" stroke-width="1.5"/>
+              <line x1="10" y1="14" x2="30" y2="14" stroke="#1A3A9C" stroke-width="1"/>
+              <line x1="10" y1="20" x2="30" y2="20" stroke="#1A3A9C" stroke-width="1"/>
+              <line x1="10" y1="26" x2="22" y2="26" stroke="#1A3A9C" stroke-width="1"/>
+            </svg>
+            <div class="img-label">Add Cover Image</div>
+          </div>
+        </div>
+        <div class="window-body">
+          <h3>Physics Foundations</h3>
+          <p>A review of special relativity, electromagnetism, and introductory quantum mechanics — setting the physical stage for general relativity and gauge theories.</p>
+          <div class="window-meta">
+            <span class="who">All Instructors</span>
+            <span class="window-badge">Prerequisite</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- TRACKS -->
+<div class="tracks-bg" id="tracks">
+  <div class="tracks-inner">
+    <div class="tracks-header">
+      <div class="tracks-eyebrow">Two Directions</div>
+      <div class="tracks-title">Study Tracks</div>
+    </div>
+    <div class="tracks-grid">
+
+      <!-- Track 1: General Relativity -->
+      <div class="track-card">
+        <div class="track-img">
+          <!-- Replace with: <img src="gr-cover.jpg" alt="General Relativity"> -->
+          <div class="track-img-placeholder">
+            <div class="track-symbol">Gμν</div>
+            <div class="img-label">Add Cover Image</div>
+          </div>
+        </div>
+        <div class="track-body">
+          <div class="track-number">01</div>
+          <div class="track-label">Track I</div>
+          <div class="track-title">General Relativity</div>
+          <div class="track-desc">
+            From the equivalence principle to Einstein's field equations —
+            we develop the full machinery of pseudo-Riemannian geometry,
+            geodesics, curvature tensors, and their physical interpretation
+            in terms of gravity, black holes, and cosmology.
+          </div>
+          <div class="track-instructors">
+            <div class="track-inst">
+              <div class="ti-dot"></div>
+              <span class="ti-name">Instructor 2</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Track 2: Geometry & Topology -->
+      <div class="track-card">
+        <div class="track-img">
+          <!-- Replace with: <img src="geotopo-cover.jpg" alt="Geometry and Topology"> -->
+          <div class="track-img-placeholder">
+            <div class="track-symbol">π₁</div>
+            <div class="img-label">Add Cover Image</div>
+          </div>
+        </div>
+        <div class="track-body">
+          <div class="track-number">02</div>
+          <div class="track-label">Track II</div>
+          <div class="track-title">Geometry &amp; Topology in Physics</div>
+          <div class="track-desc">
+            From topological spaces and smooth manifolds to fiber bundles,
+            characteristic classes, and gauge theory — building the geometric
+            language that underlies modern theoretical physics and quantum field theory.
+          </div>
+          <div class="track-instructors">
+            <div class="track-inst">
+              <div class="ti-dot"></div>
+              <span class="ti-name">Instructor 1</span>
+            </div>
+            <div class="track-inst">
+              <div class="ti-dot"></div>
+              <span class="ti-name">Instructor 3</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>USTHB Mathematics & Physics Study Group</span> · Algiers, Algeria</p>
+</footer>
+
+</body>
+</html>
